@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuppa - Indian Coffee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c1810;
+            background: #faf6f1;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(44, 24, 16, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4a574;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #faf6f1;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #d4a574;
+        }
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 24, 16, 0.5), rgba(44, 24, 16, 0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%234a2c20" width="1200" height="800"/><circle cx="600" cy="400" r="200" fill="%233a1c10" opacity="0.3"/><circle cx="300" cy="200" r="100" fill="%23d4a574" opacity="0.1"/><circle cx="900" cy="600" r="150" fill="%23d4a574" opacity="0.08"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #faf6f1;
+        }
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            color: #d4a574;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            background: #d4a574;
+            color: #2c1810;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .btn:hover {
+            background: #e8c49a;
+            transform: translateY(-3px);
+        }
+        section {
+            padding: 5rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #2c1810;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #8b6f5e;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #5a3e2b;
+        }
+        .about-image {
+            height: 400px;
+            background: linear-gradient(135deg, #4a2c20, #6b4430);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4a574;
+            font-size: 6rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(44, 24, 16, 0.1);
+            transition: transform 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        .menu-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .menu-card h3 {
+            font-size: 1.5rem;
+            color: #2c1810;
+            margin-bottom: 0.5rem;
+        }
+        .menu-card p {
+            color: #8b6f5e;
+            line-height: 1.6;
+        }
+        .menu-card .price {
+            font-size: 1.3rem;
+            color: #d4a574;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .contact-section {
+            background: #2c1810;
+            color: #faf6f1;
+            text-align: center;
+        }
+        .contact-section .section-title {
+            color: #d4a574;
+        }
+        .contact-section .section-subtitle {
+            color: #d4a574;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            padding: 1.5rem;
+        }
+        .contact-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            background: #1a0f09;
+            color: #8b6f5e;
+            text-align: center;
+            padding: 2rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CUPPA</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>CUPPA</h1>
+            <p>Experience the authentic taste of Indian coffee</p>
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Our Story</h2>
+        <p class="section-subtitle">Brewed with love, rooted in tradition</p>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>At Cuppa, we bring you the rich heritage of Indian coffee culture. From the misty hills of Coorg to the vibrant streets of Chennai, our coffee is sourced from the finest estates across India.</p>
+                <p>Every cup tells a story of generations-old traditions, handpicked beans, and the perfect roast. We believe in serving coffee that nourishes both body and soul.</p>
+                <p>Our commitment is to deliver an authentic Indian coffee experience — whether it's a classic filter coffee or a modern espresso blend.</p>
+            </div>
+            <div class="about-image">
+                ☕
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">Handcrafted with the finest Indian coffee beans</p>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="icon">☕</div>
+                <h3>Classic Filter Coffee</h3>
+                <p>Traditional South Indian filter coffee with fresh decoction and creamy milk.</p>
+                <div class="price">₹40</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🫘</div>
+                <h3>Masala Chai</h3>
+                <p>Spiced tea brewed with cardamom, ginger, and a hint of coffee blend.</p>
+                <div class="price">₹30</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🍫</div>
+                <h3>Espresso</h3>
+                <p>Bold and intense espresso made from premium Indian Arabica beans.</p>
+                <div class="price">₹60</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🥛</div>
+                <h3>Cappuccino</h3>
+                <p>Smooth cappuccino with velvety foam and aromatic coffee.</p>
+                <div class="price">₹90</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🧊</div>
+                <h3>Iced Coffee</h3>
+                <p>Refreshing cold brew with a splash of milk and ice.</p>
+                <div class="price">₹80</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🌿</div>
+                <h3>Coorg Special</h3>
+                <p>Unique blend inspired by the coffee plantations of Coorg, Karnataka.</p>
+                <div class="price">₹100</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Visit Us</h2>
+        <p class="section-subtitle">We'd love to serve you a cup</p>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="icon">📍</div>
+                <h3>Location</h3>
+                <p>42, MG Road<br>Bangalore, Karnataka 560001</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">📞</div>
+                <h3>Phone</h3>
+                <p>+91 98765 43210<br>Mon - Sun: 7AM - 10PM</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">✉️</div>
+                <h3>Email</h3>
+                <p>hello@cuppa.in<br>We reply within 24 hours</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Cuppa Indian Coffee. All rights reserved. Made with ☕ and ❤️</p>
+    </footer>
+</body>
+</html>
